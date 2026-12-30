@@ -1,0 +1,81 @@
+=== Default ===
+Saving the orphan shipment: DbUpdateException
+  The INSERT statement conflicted with the FOREIGN KEY constraint "FK_Shipments_Carriers_CarrierId". The conflict occurred in database "ShipmentSync_Default", table "dbo.Carriers", column 'Id'.
+FK constraint exists: True
+CarrierId index exists: True
+
+-- Include query
+SELECT [s].[Id], [s].[CarrierId], [s].[TrackingNumber], [c].[Id], [c].[Name]
+FROM [Shipments] AS [s]
+INNER JOIN [Carriers] AS [c] ON [s].[CarrierId] = [c].[Id]
+ORDER BY [s].[TrackingNumber]
+Rows: 2
+  TRK-1001 -> Alpine Haulage
+  TRK-1002 -> Coastal Freight
+
+-- Projection query
+SELECT [s].[TrackingNumber], [c].[Name]
+FROM [Shipments] AS [s]
+INNER JOIN [Carriers] AS [c] ON [s].[CarrierId] = [c].[Id]
+ORDER BY [s].[TrackingNumber]
+Rows: 2
+  TRK-1001 -> Alpine Haulage
+  TRK-1002 -> Coastal Freight
+
+-- Plain query (no navigation)
+Rows: 2
+
+=== ExcludeForeignKeyFromMigrations ===
+Saving the orphan shipment: succeeded
+FK constraint exists: False
+CarrierId index exists: True
+
+-- Include query
+SELECT [s].[Id], [s].[CarrierId], [s].[TrackingNumber], [c].[Id], [c].[Name]
+FROM [Shipments] AS [s]
+INNER JOIN [Carriers] AS [c] ON [s].[CarrierId] = [c].[Id]
+ORDER BY [s].[TrackingNumber]
+Rows: 2
+  TRK-1001 -> Alpine Haulage
+  TRK-1002 -> Coastal Freight
+
+-- Projection query
+SELECT [s].[TrackingNumber], [c].[Name]
+FROM [Shipments] AS [s]
+INNER JOIN [Carriers] AS [c] ON [s].[CarrierId] = [c].[Id]
+ORDER BY [s].[TrackingNumber]
+Rows: 2
+  TRK-1001 -> Alpine Haulage
+  TRK-1002 -> Coastal Freight
+
+-- Plain query (no navigation)
+Rows: 3
+
+=== IsConstrained(false) ===
+Saving the orphan shipment: succeeded
+FK constraint exists: False
+CarrierId index exists: True
+
+-- Include query
+SELECT [s].[Id], [s].[CarrierId], [s].[TrackingNumber], [c].[Id], [c].[Name]
+FROM [Shipments] AS [s]
+LEFT JOIN [Carriers] AS [c] ON [s].[CarrierId] = [c].[Id]
+ORDER BY [s].[TrackingNumber]
+Rows: 3
+  TRK-1001 -> Alpine Haulage
+  TRK-1002 -> Coastal Freight
+  TRK-1003 -> (null Carrier)
+
+-- Projection query
+SELECT [s].[TrackingNumber], [c].[Name]
+FROM [Shipments] AS [s]
+LEFT JOIN [Carriers] AS [c] ON [s].[CarrierId] = [c].[Id]
+ORDER BY [s].[TrackingNumber]
+Rows: 3
+  TRK-1001 -> Alpine Haulage
+  TRK-1002 -> Coastal Freight
+  TRK-1003 -> (null CarrierName)
+
+-- Plain query (no navigation)
+Rows: 3
+

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ShipmentSync.Tests/ShipmentSync.Tests.csproj" />
+  <Project Path="ShipmentSync/ShipmentSync.csproj" />
+</Solution>
